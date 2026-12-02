@@ -58,8 +58,6 @@
   let maxWaveM = $state(prefs.maxWaveM);
   let tackPenaltySec = $state(prefs.tackPenaltySec);
   let tackThresholdDeg = $state(prefs.tackThresholdDeg);
-  let waypointLabels = $state(prefs.waypointLabels);
-  let waypointLabelInterval = $state(prefs.waypointLabelInterval);
 
   // Auto-save routing options when any value changes
   $effect(() => {
@@ -72,8 +70,6 @@
     prefs.maxWaveM = maxWaveM;
     prefs.tackPenaltySec = tackPenaltySec;
     prefs.tackThresholdDeg = tackThresholdDeg;
-    prefs.waypointLabels = waypointLabels;
-    prefs.waypointLabelInterval = waypointLabelInterval;
     savePrefs(prefs);
   });
 
@@ -293,21 +289,6 @@
               <input type="number" min="10" max="180" step="5" class="narrow-input" bind:value={tackThresholdDeg} />
               <span class="field-label">°</span>
             </label>
-          </div>
-
-          <div class="labels-row">
-            <label class="toggle">
-              <input type="checkbox" bind:checked={waypointLabels} /> Waypoint labels every
-            </label>
-            <input
-              type="number"
-              min="0"
-              max="48"
-              step="1"
-              class="interval-input"
-              bind:value={waypointLabelInterval}
-            />
-            <span class="field-label">h (0 = all)</span>
           </div>
         </section>
 
@@ -535,17 +516,6 @@
   }
 
   .narrow-input {
-    width: 50px !important;
-  }
-
-  .labels-row {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-
-  .interval-input {
     width: 50px !important;
   }
 

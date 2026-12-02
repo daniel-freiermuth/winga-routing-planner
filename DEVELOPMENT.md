@@ -46,7 +46,7 @@ webapp/                     Svelte 5 + MapLibre GL JS (client-side)
   config-state.svelte.ts    Shared reactive state (config module)
   data-layer.ts             Windy tile fetching and sampling
   forecast-fetcher.ts       Overlay data fetching (writes to stores)
-  route-display.ts          Route polyline + wind barb rendering (MapLibre)
+  route-display.ts          Route polyline rendering (MapLibre)
   calculation.ts            Routing worker orchestration + route result state
   worker.ts                 Web Worker — runs isochrone algorithm
   route-weather.ts          Per-waypoint weather analysis along a route
