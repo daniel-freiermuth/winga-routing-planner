@@ -104,6 +104,8 @@
   let routeMode = $state<'route' | 'evaluate'>('route');
   let showSettings = $state(false);
   let showPolarEditor = $state(false);
+  // Reactive mirror of the saved Safety margin, so the Land overlay redraws when it is toggled.
+  let safetyMargin = $state(prefs.safetyMargin);
   let toastMessage = $state('');
   let toastType = $state<'error' | 'warning' | 'info'>('info');
   let toastVisible = $state(false);
@@ -246,9 +248,6 @@
   let calcApi: CalculationApi | null = null;
   let routeWeatherMarkers: maplibregl.Marker[] = [];
 
-  // SettingsModal component ref (replaces RoutingOptions)
-  let settingsModalRef = $state<{ getOptions: () => { useSafetyMargin: boolean; motorBelowKn: number | undefined; motorSpeedKn: number | undefined; waitForWind: boolean | undefined; maxWindKn: number | undefined; maxWaveM: number | undefined; tackPenaltySec: number; tackThresholdDeg: number; waypointLabels: boolean; waypointLabelInterval: number } } | undefined>();
-
   // ── Helpers ────────────────────────────────────────────────────────────────
 
   function defaultDepartureTime(): string {
@@ -307,7 +306,7 @@
   }
 
   function useSafetyMargin(): boolean {
-    return settingsModalRef?.getOptions().useSafetyMargin ?? false;
+    return safetyMargin;
   }
 
   // ── Scrubber Event Handlers ────────────────────────────────────────────────
@@ -595,7 +594,6 @@
       getStartLatLon: () => skState.startLatLon,
       getEndLatLon: () => skState.endLatLon,
       getRouteWaypoints: () => skState.routeWaypoints,
-      getRoutingOptions: () => settingsModalRef ?? null,
       getWindTimes: () => windTimes,
       getWindTimesLoaded: () => windTimesLoaded,
       getPolarCsv: () => polarCsv ?? undefined,
@@ -948,7 +946,7 @@
     onLogin={skLogin}
     onLogout={skLogout}
     onClose={() => { showSettings = false; }}
-    bind:this={settingsModalRef}
+    bind:safetyMargin
   />
 {/if}
 

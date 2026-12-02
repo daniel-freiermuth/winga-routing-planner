@@ -17,3 +17,26 @@ export function unsupportedSettingError(): string | undefined {
 export function landIndexFile(): string {
   return prefs.safetyMargin ? 'dilated-edge-index.bin.gz' : 'edge-index.bin.gz';
 }
+
+export interface SavedRoutingOptions {
+  motorBelowKn: number | undefined;
+  motorSpeedKn: number | undefined;
+  waitForWind: true | undefined;
+  maxWindKn: number | undefined;
+  maxWaveM: number | undefined;
+  tackPenaltySec: number;
+  tackThresholdDeg: number;
+}
+
+/** Router options from the saved Settings; an empty field means no limit and no motoring. */
+export function savedRoutingOptions(): SavedRoutingOptions {
+  return {
+    motorBelowKn: parseFloat(prefs.motorBelowKn) || undefined,
+    motorSpeedKn: parseFloat(prefs.motorSpeedKn) || undefined,
+    waitForWind: prefs.waitForWind || undefined,
+    maxWindKn: parseFloat(prefs.maxWindKn) || undefined,
+    maxWaveM: parseFloat(prefs.maxWaveM) || undefined,
+    tackPenaltySec: parseFloat(prefs.tackPenaltySec) || 0,
+    tackThresholdDeg: parseFloat(prefs.tackThresholdDeg) || 60,
+  };
+}

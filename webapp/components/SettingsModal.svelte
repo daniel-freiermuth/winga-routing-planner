@@ -17,6 +17,8 @@
     onLogin: (username: string, password: string) => Promise<void>;
     onLogout: () => void;
     onClose: () => void;
+    /** Saved Safety margin choice, bound so the Land overlay redraws when it changes. */
+    safetyMargin: boolean;
   }
 
   let {
@@ -32,6 +34,7 @@
     onLogin,
     onLogout,
     onClose,
+    safetyMargin = $bindable(),
   }: Props = $props();
 
   // ── Polar status ──
@@ -48,7 +51,6 @@
 
   // ── Routing options state (initialized from prefs) ──
   let coastAvoidance = $state(prefs.coastAvoidance);
-  let safetyMargin = $state(prefs.safetyMargin);
   let motorBelowKn = $state(prefs.motorBelowKn);
   let motorSpeedKn = $state(prefs.motorSpeedKn);
   let waitForWind = $state(prefs.waitForWind);
@@ -74,21 +76,6 @@
     prefs.waypointLabelInterval = waypointLabelInterval;
     savePrefs(prefs);
   });
-
-  export function getOptions() {
-    return {
-      useSafetyMargin: safetyMargin,
-      motorBelowKn: parseFloat(motorBelowKn) || undefined,
-      motorSpeedKn: parseFloat(motorSpeedKn) || undefined,
-      waitForWind: waitForWind || undefined,
-      maxWindKn: parseFloat(maxWindKn) || undefined,
-      maxWaveM: parseFloat(maxWaveM) || undefined,
-      tackPenaltySec: parseFloat(tackPenaltySec) || 0,
-      tackThresholdDeg: parseFloat(tackThresholdDeg) || 60,
-      waypointLabels,
-      waypointLabelInterval: parseFloat(waypointLabelInterval) || 0,
-    };
-  }
 
   // ── Chart state ──
   interface Chart {
