@@ -9,7 +9,7 @@ import { buildWorkerPayload, renderIsochrone, clearIsochrones } from './routing-
 import type { IsochroneState } from './routing-engine';
 import { routePointsToRouteData, findScrubberPosition } from './route-meta';
 import type { WorkerRoutePoint } from './route-meta';
-import { unsupportedSettingError } from './saved-routing-settings';
+import { savedRoutingOptions, unsupportedSettingError } from './saved-routing-settings';
 
 interface LatLon {
   lat: number;
@@ -18,18 +18,6 @@ interface LatLon {
 
 // RoutingPreferences convention: 0 disables a limit or motoring.
 const DISABLED = 0;
-
-interface RoutingOptionsLike {
-  getOptions: () => {
-    motorBelowKn: number | undefined;
-    motorSpeedKn: number | undefined;
-    waitForWind: boolean | undefined;
-    maxWindKn: number | undefined;
-    maxWaveM: number | undefined;
-    tackPenaltySec: number;
-    tackThresholdDeg: number;
-  };
-}
 
 /** All dependencies the calculation module needs from the app shell. */
 interface CalculationContext {
@@ -57,7 +45,6 @@ interface CalculationContext {
   getStartLatLon(): LatLon | null;
   getEndLatLon(): LatLon | null;
   getRouteWaypoints(): LatLon[];
-  getRoutingOptions(): RoutingOptionsLike | null;
   getWindTimes(): string[];
   getWindTimesLoaded(): boolean;
   getDepartureTime(): string;
@@ -253,9 +240,9 @@ export function setupCalculation(ctx: CalculationContext): CalculationApi {
     }
 
     calcState.pendingRouteData = null;
-    const opts = ctx.getRoutingOptions()?.getOptions();
+    const opts = savedRoutingOptions();
     // The router has no wave data, so a wave limit cannot be honoured (Nautical Safety Rule).
-    if (opts?.maxWaveM !== undefined) {
+    if (opts.maxWaveM !== undefined) {
       ctx.setStatus('error', 'Max wave limit is not supported yet — clear the Max wave setting to calculate a route');
       ctx.setCalculating(false);
       return;
@@ -281,13 +268,13 @@ export function setupCalculation(ctx: CalculationContext): CalculationApi {
         waypoints: plainWaypoints.length > 0 ? plainWaypoints : undefined,
         polarCsv,
         options: {
-          maxWindKn: opts?.maxWindKn ?? DISABLED,
+          maxWindKn: opts.maxWindKn ?? DISABLED,
           maxWaveM: DISABLED,
-          motorSpeedKn: opts?.motorSpeedKn ?? DISABLED,
-          motorBelowKn: opts?.motorBelowKn ?? DISABLED,
-          waitForWind: opts?.waitForWind ?? false,
-          tackPenaltySec: opts?.tackPenaltySec ?? 30,
-          tackThresholdDeg: opts?.tackThresholdDeg ?? 60,
+          motorSpeedKn: opts.motorSpeedKn ?? DISABLED,
+          motorBelowKn: opts.motorBelowKn ?? DISABLED,
+          waitForWind: opts.waitForWind ?? false,
+          tackPenaltySec: opts.tackPenaltySec,
+          tackThresholdDeg: opts.tackThresholdDeg,
         },
       }),
     );
