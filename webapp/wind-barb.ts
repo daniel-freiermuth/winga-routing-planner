@@ -1,4 +1,4 @@
-// Wind barb SVG generation — shared between overlay and route display.
+// Wind barb SVG generation for the wind overlay markers.
 
 export function windBarbSvg(tws: number, windDir: number, color = '#333', polarMinTws = 0): string {
   if (tws < polarMinTws) {

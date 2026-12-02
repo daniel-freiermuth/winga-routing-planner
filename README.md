@@ -42,7 +42,7 @@ Open the webapp at `http://<your-signalk-host>:3000/winga-weather-routing/`.
 2. **Set start and destination** — click the map or right-click -> context menu
 3. **Add intermediate waypoints** (optional) — right-click -> Add waypoint, or click "+ Add waypoint"
 4. **Set departure time**
-5. **Calculate Route** — isochrones animate live; the result shows a red route line, wind barbs, and a conditions table
+5. **Calculate Route** — isochrones animate live; the result shows a red route line and a conditions table
 
 ### Conditions table
 

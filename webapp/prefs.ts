@@ -19,8 +19,6 @@ interface Prefs {
   maxWaveM: string;
   tackPenaltySec: string;
   tackThresholdDeg: string;
-  waypointLabels: boolean;
-  waypointLabelInterval: string;
   // SignalK auth token
   skToken: string;
 }
@@ -38,8 +36,6 @@ const DEFAULTS: Prefs = {
   maxWaveM: '',
   tackPenaltySec: '30',
   tackThresholdDeg: '60',
-  waypointLabels: true,
-  waypointLabelInterval: '0',
   skToken: '',
 };
 
